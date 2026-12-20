@@ -49,6 +49,7 @@ main[data-mode=playing] #toggle:hover #playhint{animation:none;opacity:.88}
 #last{position:absolute;top:80.5%;left:22%;width:56%;height:8%;min-height:36px;font:600 clamp(14px,4.7cqw,28px) var(--serif);color:#12234d;background:var(--paper);border:1.5px solid var(--gold);border-radius:100px;letter-spacing:.08em;box-shadow:0 4px 0 #b75036,0 10px 30px #09124033;animation:appear .58s both}
 #last span{padding-left:.5em;font-family:Georgia}
 #fallback{position:absolute;bottom:2%;left:5%;right:5%;padding:.55em;text-align:center;font-size:12px;background:#071441e8;color:#fff;z-index:5;border-radius:10px;pointer-events:none}
+#waiting{position:absolute;inset:0;display:grid;place-items:center;padding:12%;font:500 clamp(16px,5cqw,28px)/2.1 var(--serif);text-align:center;letter-spacing:.06em;color:var(--gold);background:radial-gradient(ellipse at 50% 100%,#234189,#061339);pointer-events:none}
 #still{background:#07194a}
 main[data-mode=playing] #still:not([hidden]){animation:lightIn .35s both}
 @keyframes lightIn{from{opacity:.3}to{opacity:1}}
@@ -76,6 +77,7 @@ main[data-mode=playing] #still:not([hidden]){animation:lightIn .35s both}
 <video data-clip="3" playsinline webkit-playsinline muted preload="none" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/bb60daec6d6a61b5.mp4"></video>
 <video data-clip="4" playsinline webkit-playsinline muted preload="none" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/6c06fdd1edba29df.mp4"></video>
 <img id="still" hidden alt="">
+<div id="waiting" aria-hidden="true" hidden></div>
 <div id="skies" aria-hidden="true"></div>
 <div id="control">
  <button id="restart" hidden title="回到四季罗盘"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重来</button>
@@ -128,7 +130,19 @@ function sky(){
 sky()
 const mode=()=>stage.dataset.mode
 function say(s){$('#announce').textContent=s}
-const setStill=(src,alt)=>{if(still.getAttribute('src')!==src)still.src=src;still.alt=alt;still.hidden=false}
+const waiting=$('#waiting')
+function refreshWaiting(){
+ waiting.hidden=still.hidden||mode()==='home'||(still.complete&&still.naturalWidth>0)
+}
+still.addEventListener('load',refreshWaiting)
+still.addEventListener('error',refreshWaiting)
+function setStill(src,alt){
+ if(still.getAttribute('src')!==src)still.src=src
+ still.alt=alt;still.hidden=false
+ const label=src===endPic?invitationText:src===slides[4]?windowText:alt
+ if(waiting.textContent!==label)waiting.textContent=label
+ refreshWaiting()
+}
 function show(state){
  stage.dataset.mode=state
  $('#dial').hidden=poster.hidden=state!=='home'
@@ -140,7 +154,7 @@ function show(state){
  $('#last').hidden=state!=='gate'
  $('#fallback').hidden=!staticMode||state!=='playing'
  if(state==='playing'||state==='paused')return
- if(state==='home')still.hidden=true
+ if(state==='home'){still.hidden=true;waiting.hidden=true;photoWait=0}
  if(state==='gate')setStill(gatePic,sceneNames[4])
  if(state==='invitation')setStill(endPic,viewText+' '+invitationText)
 
@@ -202,11 +216,15 @@ function play(){
  show('playing');still.hidden=true;base=performance.now()
  if(staticMode){slide();return}
  const v=active
+ if(v.readyState<2){
+   const k=order[part],placeholder=k===4?gatePic:slides[k]
+   setStill(placeholder,sceneNames[k])
+ }
  lastFrame=v.currentTime;lastProgress=performance.now()
  if(v.error){fallback();return}
  v.play().then(()=>{
    if(id!==playId||mode()!=='playing'||v!==active||staticMode)return
-   still.hidden=true
+   still.hidden=true;waiting.hidden=true
    if(part<4){
     const next=clips[order[part+1]]
     if(next.preload==='none')next.preload='auto'
@@ -255,6 +273,11 @@ for(const video of clips){
 function tick(){
  if(mode()==='playing'){
   const t=now()
+  if(staticMode&&!still.complete){
+   if(!photoWait)photoWait=performance.now()
+   if(performance.now()-photoWait<12000){requestAnimationFrame(tick);return}
+  }
+  if(photoWait){base+=Math.max(0,performance.now()-Math.max(base,photoWait));photoWait=0;requestAnimationFrame(tick);return}
   if(!staticMode){
    if(Math.abs(t-lastFrame)>.01){lastFrame=t;lastProgress=performance.now()}
    else if(performance.now()-lastProgress>6500)fallback()
