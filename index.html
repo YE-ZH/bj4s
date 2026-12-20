@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071744">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,nosnippet,noarchive">
+<meta name="description" content="天坛春燕 · 北海荷风 · 国贸晚霞 · 角楼初雪">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data: blob:; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>北京四时</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff9e8;--gold:#ffdc95;--ink:#142856;--paper:#fff6dc;--dusk:#071744;--serif:'Noto Serif SC','Songti SC','STSong','SimSun',serif}
+body{margin:0;color:var(--cream);background:#051332;font:16px/1.5 'PingFang SC','Microsoft YaHei',sans-serif;overscroll-behavior:none}
+body:before{content:"";position:fixed;inset:-15%;background:center/cover no-repeat var(--ambient);filter:blur(65px) saturate(80%);opacity:.35;pointer-events:none}
+.wrap{display:flex;align-items:center;justify-content:center;position:relative;width:100%;min-height:100vh;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{position:relative;isolation:isolate;overflow:hidden;background:#07194a;container-type:inline-size;width:min(100%,56.25vh);width:min(100%,calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * .5625));aspect-ratio:9/16;box-shadow:0 0 90px #01071970;-webkit-tap-highlight-color:transparent}
+img,video,.layer{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;-webkit-user-select:none;user-select:none}
+img,video{pointer-events:none}
+video{visibility:hidden}video.active{visibility:visible}
+[hidden]{display:none!important}button{font:inherit;color:inherit;padding:0;border:0;appearance:none;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:hover{color:var(--gold)}
+button:active{transform:scale(.97)}
+#dial{position:absolute;top:33.75%;left:12%;height:42.75%;width:76%;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;z-index:2}
+#dial button{position:relative;transition:background .28s;outline-offset:-5px}
+#dial button:hover,#dial button:focus-visible{background:#ffdb8d22}
+#dial button:active{background:#ffecc453}
+#skies{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+main[data-mode=invitation] #skies{height:56%;left:2.8%;right:2.8%;opacity:.52}
+#skies i{width:1.9cqw;height:2.1cqw;background:var(--gold);position:absolute;animation:twinkle 2.5s ease-in-out alternate infinite;clip-path:polygon(50% 0,59% 42%,100% 50%,59% 57%,50% 100%,41% 57%,0% 50%,41% 42%)}
+#control{position:absolute;top:1.1%;left:3.5%;right:3.5%;height:7.4%;display:flex;justify-content:space-between;align-items:start;gap:2%;z-index:6;pointer-events:none}
+#control button{pointer-events:auto;display:flex;align-items:center;gap:.35em;padding:.5em .85em;min-height:39px;min-width:44px;justify-content:center;font-size:clamp(14px,3.15cqw,18px);background:#0716449e;color:var(--cream);border:1px solid #f7e3bdd1;border-radius:34px;letter-spacing:.06em}
+#control button:hover{background:#152965}
+#sound{margin-left:auto}
+#sound .audio-icon{display:flex;gap:2px;align-items:center;height:1.1em}
+.audio-icon b{width:2px;height:.38em;background:currentColor;border-radius:3px}
+.audio-icon b:nth-child(2){height:1em}.audio-icon b:nth-child(3){height:.65em}
+#sound[aria-pressed=true] .audio-icon b{animation:rhythm .52s infinite ease-in-out alternate}
+#sound[aria-pressed=true] .audio-icon b:nth-child(2){animation-delay:-.26s}
+#control svg{height:1.17em;width:1.17em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#toggle{position:absolute;z-index:3;inset:0;height:100%;width:100%}
+#toggle:focus-visible{outline-offset:-6px}
+#playhint{position:absolute;bottom:3.2%;left:50%;transform:translateX(-50%);background:#061441bd;border:1px solid #ffeed36e;border-radius:40px;padding:.55em 1.1em;letter-spacing:.08em;font-size:clamp(12px,3.1cqw,18px);white-space:nowrap;color:#fffbe5}
+main[data-mode=playing] #playhint{animation:disappear 2.5s both}
+main[data-mode=playing] #toggle:hover #playhint{animation:none;opacity:.88}
+#last{position:absolute;top:80.5%;left:22%;width:56%;height:8%;min-height:36px;font:600 clamp(14px,4.7cqw,28px) var(--serif);color:#12234d;background:var(--paper);border:1.5px solid var(--gold);border-radius:100px;letter-spacing:.08em;box-shadow:0 4px 0 #b75036,0 10px 30px #09124033;animation:appear .58s both}
+#last span{padding-left:.5em;font-family:Georgia}
+#fallback{position:absolute;bottom:2%;left:5%;right:5%;padding:.55em;text-align:center;font-size:12px;background:#071441e8;color:#fff;z-index:5;border-radius:10px;pointer-events:none}
+#announce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+@keyframes appear{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes rhythm{to{transform:scaleY(.36)}}
+@keyframes disappear{0%,65%{opacity:1}100%{opacity:0}}
+@keyframes twinkle{from{transform:scale(.45);opacity:.1}to{transform:scale(1.1);opacity:.96}}
+@media(orientation:landscape) and (max-height:550px){
+ main{overflow:visible;flex:none}
+ #control{left:auto;right:calc(100% + 4vw);top:8%;flex-direction:column;align-items:flex-end;height:auto;gap:10px}
+ #control button{min-height:38px;white-space:nowrap;font-size:13px}
+ #last{left:calc(100% + 3vw);width:min(250px,31vw);top:45%;height:12%;font-size:15px}
+
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><div class="wrap">
+<main data-mode="home" aria-label="北京四时 · 互动短片">
+<img id="poster" fetchpriority="high" draggable="false" alt="北京四时。想从哪个季节出发？轻触罗盘上的一处风景。" src="./assets/9fc5a07262dd00ee.jpg">
+<video data-clip="0" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/8706cc3d18dc59ab.mp4"></video>
+<video data-clip="1" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/0c6a363ec8e1c3d4.mp4"></video>
+<video data-clip="2" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/695d700a9ca79baf.mp4"></video>
+<video data-clip="3" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/7bd0ec1fcecd8f5a.mp4"></video>
+<video data-clip="4" playsinline webkit-playsinline muted preload="metadata" disablepictureinpicture x5-playsinline aria-hidden="true" src="./assets/f79e832913efdb28.mp4"></video>
+<img id="still" hidden alt="">
+<div id="skies" aria-hidden="true"></div>
+<div id="control">
+ <button id="restart" hidden title="回到四季罗盘"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>重来</button>
+ <button id="sound" aria-pressed="false" aria-label="开启音乐"><span class="audio-icon" aria-hidden="true"><b></b><b></b><b></b><b></b></span><span>音乐</span></button>
+</div>
+<div id="dial" aria-label="选择出发的季节">
+<button data-season="0" aria-label="春 · 天坛春燕" title="从天坛春燕出发"></button>
+<button data-season="1" aria-label="夏 · 北海荷风" title="从北海荷风出发"></button>
+<button data-season="2" aria-label="秋 · 国贸晚霞" title="从国贸晚霞出发"></button>
+<button data-season="3" aria-label="冬 · 角楼初雪" title="从角楼初雪出发"></button>
+</div>
+<button id="toggle" hidden aria-label="暂停"><span id="playhint">轻触画面暂停</span></button>
+<button id="last" hidden>去最后一站</button>
+<p id="announce" aria-live="polite"></p>
+<div id="fallback" hidden role="status">当前浏览器无法播放视频，已切换为图文版</div>
+<audio id="music" preload="metadata" loop src="./assets/e5dc94e47a5d1e70.mp3"></audio>
+</main></div>
+<script>
+'use strict'
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+const stage=$('main'),music=$('#music'),btn=$('#sound'),poster=$('#poster'),still=$('#still'),clips=all('video'),sceneNames=['天坛春燕。抬头看，燕子回北京了。','北海荷风。风一吹，满池的荷花都在点头。','国贸晚霞。这一站，刚好赶上日落。','角楼初雪。雪一落，北京就安静了。','你说过的小小北京，我好像懂了。']
+const windowText='北京那么大，你若坐在身旁，世界便只有一扇窗那么宽。',invitationText='找个傍晚，一起看北京一盏盏亮起来。我请你吃晚饭，好吗？'
+const viewText='窗边放着两杯奶茶。披着长发、穿牛仔裤的女生和穿深蓝卫衣的男生并肩坐在高脚凳上，透过咖啡厅的落地窗看国贸的夜景。桌下，她的右手和他的左手自然垂落，轻轻牵在一起。'
+const slides=['./assets/7db909df4ced851a.jpg','./assets/38e23d165e5ba364.jpg','./assets/db2c5d7c6e3d0b9b.jpg','./assets/ae0795f9cbf72c47.jpg','./assets/11021b99463b9612.jpg'],endPic='./assets/796976f048b27aec.jpg',gatePic='./assets/34416b60c81c23d5.jpg'
+const homeBack=poster.getAttribute('src')
+let active=null,order=[],part=0,musicOn=false,gateSeen=false,staticMode=false,playId=0,elapsed=0,base=0,mark=0
+let lastFrame=0,lastProgress=0,denials=0
+function sky(){
+ let sky=$('#skies')
+ for(let i=1;i<17;i++){
+  let p=document.createElement('i')
+  p.style.cssText='top:'+((i*27.3)%75+2)+'%;left:'+(i%2?3+(i*1.6)%13:97-(i*1.6)%13)+'%;animation-delay:-'+(i*.78)+'s'
+  sky.appendChild(p)
+ }
+}
+sky()
+const mode=()=>stage.dataset.mode
+function say(s){$('#announce').textContent=s}
+const setStill=(src,alt)=>{if(still.getAttribute('src')!==src)still.src=src;still.alt=alt;still.hidden=false}
+function show(state){
+ stage.dataset.mode=state
+ $('#dial').hidden=poster.hidden=state!=='home'
+ $('#restart').hidden=state==='home'
+ $('#toggle').hidden=!['playing','paused'].includes(state)
+ $('#playhint').textContent=state==='paused'?'▷　继续播放':'轻触画面暂停'
+ $('#toggle').setAttribute('aria-label',state==='paused'?'继续播放':'暂停')
+ $('#skies').hidden=!['home','gate','invitation'].includes(state)
+ $('#last').hidden=state!=='gate'
+ $('#fallback').hidden=!staticMode||state!=='playing'
+ if(state==='playing'||state==='paused')return
+ if(state==='home')still.hidden=true
+ if(state==='gate')setStill(gatePic,sceneNames[4])
+ if(state==='invitation')setStill(endPic,viewText+' '+invitationText)
+
+}
+function displayMusic(){
+ btn.setAttribute('aria-pressed',String(musicOn))
+ btn.setAttribute('aria-label',musicOn?'关闭音乐':'开启音乐')
+ btn.lastElementChild.textContent=musicOn?'关音乐':'开音乐'
+}
+function now(){return staticMode?elapsed+(mode()==='playing'?(performance.now()-base)/1000:0):active?.currentTime||0}
+// The score has its own timeline. Video pauses, loading, the invitation and
+// replay must leave both its position and volume alone.
+music.volume=.56
+let leaving=false,lastRecovery=-Infinity
+function syncSound(){
+ if(!musicOn||document.hidden||leaving){music.pause();return}
+ if(music.paused)music.play().catch(e=>{
+  if(e.name!=='AbortError'&&!document.hidden&&music.paused){musicOn=false;displayMusic()}
+ })
+}
+// The media engine can pause at the loop boundary without a page action.
+// Try one foreground recovery. Respect a second interruption or denied play.
+music.addEventListener('pause',()=>{
+ if(leaving||document.hidden||!musicOn||!music.paused)return
+ if(performance.now()-lastRecovery<1500){musicOn=false;displayMusic();return}
+ lastRecovery=performance.now()
+ syncSound()
+})
+btn.onclick=()=>{lastRecovery=-Infinity;musicOn=!musicOn;displayMusic();syncSound()}
+function pauseVideo(){if(active)active.pause()}
+function stop(){
+ ++playId;pauseVideo()
+ if(active)active.classList.remove('active')
+ active=null
+}
+function home(){
+ stop();order=[];part=0;gateSeen=false;elapsed=0;base=0;mark=0;staticMode=false;denials=0
+ show('home');say('想从哪个季节出发？')
+}
+function begin(i){
+ if(mode()!=='home')return
+ order=[i,(i+1)%4,(i+2)%4,(i+3)%4,4];part=0;gateSeen=false;startPart()
+}
+function startPart(){
+ const prev=active
+ if(prev){prev.pause();prev.classList.remove('active')}
+ active=clips[order[part]];elapsed=0;mark=0
+ if(active.readyState)active.currentTime=0
+ active.muted=true;active.classList.add('active')
+ say(sceneNames[order[part]])
+ play()
+}
+function play(){
+ const id=++playId
+ show('playing');still.hidden=true;base=performance.now()
+ if(staticMode){slide();return}
+ const v=active
+ lastFrame=v.currentTime;lastProgress=performance.now()
+ if(v.error){fallback();return}
+ v.play().catch(e=>{
+  if(id!==playId||mode()!=='playing'||v!==active)return
+  if(e.name==='NotAllowedError'&&++denials===1){pause();return}
+  fallback()
+ })
+}
+function fallback(){
+ if(staticMode||mode()!=='playing'||!active)return
+ ++playId;elapsed=active.currentTime||0;staticMode=true;active.pause();base=performance.now()
+ $('#fallback').hidden=false;slide()
+}
+function pause(){
+ if(mode()!=='playing')return
+ if(staticMode)elapsed=now()
+ ++playId;pauseVideo();show('paused')
+}
+function toggle(){if(mode()==='playing')pause();else if(mode()==='paused')play()}
+function ask(){
+ if(staticMode)elapsed=now()
+ ++playId;pauseVideo();show('gate')
+}
+function finish(){
+ if(part===4){
+  ++playId;pauseVideo()
+  show('invitation');if(mark<2)say(invitationText)
+  return
+ }
+ part++;startPart()
+}
+function slide(){
+ const t=now(),k=order[part]
+ if(k<4)setStill(slides[k],sceneNames[k])
+ else if(t<2.75)setStill(gatePic,sceneNames[4])
+ else if(t<8.6)setStill(slides[4],windowText+viewText)
+ else setStill(endPic,invitationText)
+}
+for(const video of clips){
+ video.onerror=()=>{if(video===active)fallback()}
+ video.onended=()=>{if(video===active&&!staticMode&&mode()==='playing'){if(part===4&&!gateSeen){video.currentTime=1.38;ask()}else finish()}}
+}
+function tick(){
+ if(mode()==='playing'){
+  const t=now()
+  if(!staticMode){
+   if(Math.abs(t-lastFrame)>.01){lastFrame=t;lastProgress=performance.now()}
+   else if(performance.now()-lastProgress>4500)fallback()
+  }
+  if(part===4&&!gateSeen&&t>=1.30)ask()
+  else if(staticMode&&t>=(part===4?13.49:5.99))finish()
+  else{
+   if(part===4&&t>3.7&&mark<1){say(windowText+viewText);mark=1}
+   if(part===4&&t>8.8&&mark<2){say(invitationText);mark=2}
+   if(staticMode)slide()
+  }
+ }
+ requestAnimationFrame(tick)
+}
+all('#dial button').forEach(b=>b.onclick=()=>begin(+b.dataset.season))
+$('#toggle').onclick=toggle
+$('#last').onclick=()=>{if(mode()==='gate'){gateSeen=true;play()}}
+$('#restart').onclick=home
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')home()
+ if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();syncSound()})
+window.addEventListener('pagehide',()=>{leaving=true;pause();music.pause()})
+window.addEventListener('pageshow',()=>{leaving=false;syncSound()})
+displayMusic();show('home')
+document.body.style.setProperty('--ambient','url("'+homeBack+'")')
+requestAnimationFrame(tick)
+</script></body></html>
